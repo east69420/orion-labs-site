@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion Labs</title>
+    <meta name="description" content="Proprietary trading at the intersection of traditional finance, machine learning, and crypto derivatives.">
+    <meta property="og:title" content="Orion Labs">
+    <meta property="og:description" content="Proprietary trading at the intersection of traditional finance, machine learning, and crypto derivatives.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://orion-labs.ai">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Orion Labs">
+    <meta name="twitter:description" content="Proprietary trading at the intersection of traditional finance, machine learning, and crypto derivatives.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <!-- Logo mark -->
+            <div class="logo-mark">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="16" r="2.5" fill="#C9A96E"/>
+                    <circle cx="16" cy="16" r="2.5" fill="#C9A96E"/>
+                    <circle cx="24" cy="16" r="2.5" fill="#C9A96E"/>
+                </svg>
+            </div>
+
+            <!-- Wordmark -->
+            <h1 class="wordmark">ORION LABS</h1>
+
+            <!-- Tagline -->
+            <p class="tagline">Machine learning meets crypto derivatives</p>
+            <p class="sub-tagline">Proprietary trading at the intersection of<br>traditional finance, AI, and digital assets</p>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Email capture -->
+            <form class="email-form" id="contactForm">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="your@email.com" required autocomplete="email">
+                    <button type="submit">Stay informed</button>
+                </div>
+                <p class="form-note" id="formNote"></p>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <span>Orion Labs FZCO</span>
+            <span class="separator">&middot;</span>
+            <span>Dubai</span>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const note = document.getElementById('formNote');
+            const button = this.querySelector('button');
+
+            button.disabled = true;
+            button.textContent = 'Sent';
+            note.textContent = 'We\'ll be in touch.';
+            note.classList.add('visible');
+
+            // Store locally for now — wire to backend/Cloudflare Worker later
+            console.log('Contact request:', email);
+
+            setTimeout(() => {
+                button.disabled = false;
+                button.textContent = 'Stay informed';
+                document.getElementById('email').value = '';
+                note.classList.remove('visible');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
